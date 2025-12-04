@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KLYQ Admin Panel - Manage gift rings and balances">
+    <title>KLYQ Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">KLYQ</a>
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gift-ring.html">Gift Ring</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin.html" class="btn-admin active">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Section -->
+    <section class="admin-section">
+        <div class="container">
+            <!-- Login Section (shows by default) -->
+            <div id="loginSection" class="admin-card">
+                <div class="admin-header">
+                    <div class="admin-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h1>Admin Login</h1>
+                    <p>Access the KLYQ management dashboard</p>
+                </div>
+
+                <form class="admin-login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="admin@klyq.se" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-key"></i>
+                            Password
+                        </label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+
+                <div class="admin-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <p>This is a mockup UI. Backend integration required for functionality.</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Section (hidden by default, shown after "login") -->
+            <div id="dashboardSection" class="admin-card" style="display: none;">
+                <div class="dashboard-header">
+                    <div class="header-top">
+                        <div>
+                            <h1>Admin Dashboard</h1>
+                            <p>Manage KLYQ gift rings and balances</p>
+                        </div>
+                        <button class="btn-logout" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-ring"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">1,247</div>
+                                <div class="stat-label">Active Rings</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">524,300 SEK</div>
+                                <div class="stat-label">Total Balance</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">3,842</div>
+                                <div class="stat-label">Transactions Today</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">892</div>
+                                <div class="stat-label">Active Users</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Section -->
+                <div class="search-section">
+                    <h2>Find Ring</h2>
+                    <form class="search-form" onsubmit="handleSearch(event)">
+                        <div class="search-input-group">
+                            <i class="fas fa-search"></i>
+                            <input 
+                                type="text" 
+                                id="ringId" 
+                                placeholder="Enter Ring ID (e.g., KLYQ-GC-2025-00142)" 
+                                required
+                            >
+                            <button type="submit" class="btn-primary">Search</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Ring Info Card (appears after search) -->
+                <div id="ringInfoCard" class="ring-info-card" style="display: none;">
+                    <div class="ring-info-header">
+                        <div class="ring-badge">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <div class="ring-info-title">
+                            <h3>Ring Details</h3>
+                            <span class="ring-id">KLYQ-GC-2025-00142</span>
+                        </div>
+                        <span class="status-badge active">Active</span>
+                    </div>
+
+                    <div class="ring-info-grid">
+                        <div class="info-block">
+                            <div class="info-label">Current Balance</div>
+                            <div class="info-value large">500 SEK</div>
+                        </div>
+                        <div class="info-block">
+                            <div class="info-label">Card Holder</div>
+                            <div class="info-value">Anna Bergström</div>
+                        </div>
+                        <div class="info-block">
+                            <div class="info-label">Activation Date</div>
+                            <div class="info-value">January 1, 2025</div>
+                        </div>
+                        <div class="info-block">
+                            <div class="info-label">Valid Until</div>
+                            <div class="info-value">December 31, 2025</div>
+                        </div>
+                        <div class="info-block">
+                            <div class="info-label">Total Transactions</div>
+                            <div class="info-value">12 transactions</div>
+                        </div>
+                        <div class="info-block">
+                            <div class="info-label">Last Used</div>
+                            <div class="info-value">2 hours ago</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="ring-actions">
+                        <h4>Manage Balance</h4>
+                        <div class="action-buttons-grid">
+                            <button class="btn-action add" onclick="showBalanceModal('add')">
+                                <i class="fas fa-plus-circle"></i>
+                                Add Balance
+                            </button>
+                            <button class="btn-action subtract" onclick="showBalanceModal('subtract')">
+                                <i class="fas fa-minus-circle"></i>
+                                Subtract Balance
+                            </button>
+                            <button class="btn-action view" onclick="showTransactions()">
+                                <i class="fas fa-list"></i>
+                                View Transactions
+                            </button>
+                            <button class="btn-action freeze" onclick="freezeRing()">
+                                <i class="fas fa-lock"></i>
+                                Freeze Ring
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="recent-transactions">
+                        <h4>Recent Transactions</h4>
+                        <div class="transactions-table">
+                            <div class="table-row header">
+                                <div class="table-cell">Date</div>
+                                <div class="table-cell">Type</div>
+                                <div class="table-cell">Location</div>
+                                <div class="table-cell">Amount</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-cell">Jan 15, 14:30</div>
+                                <div class="table-cell">Purchase</div>
+                                <div class="table-cell">Nordstan Shopping</div>
+                                <div class="table-cell negative">-150 SEK</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-cell">Jan 10, 10:15</div>
+                                <div class="table-cell">Top-up</div>
+                                <div class="table-cell">Online</div>
+                                <div class="table-cell positive">+200 SEK</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-cell">Jan 8, 09:45</div>
+                                <div class="table-cell">Purchase</div>
+                                <div class="table-cell">Coffee House</div>
+                                <div class="table-cell negative">-85 SEK</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <p><strong>UI Mockup Only:</strong> This is a visual representation of the admin panel. Backend development is required to implement full functionality including authentication, database connections, and transaction processing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="logo">KLYQ</h3>
+                    <p>Smart NFC Experiences for a Modern World</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="gift-ring.html">Gift Ring</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@klyq.se</li>
+                        <li><i class="fas fa-phone"></i> +46 70 782 50 82</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Sweden</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 KLYQ. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

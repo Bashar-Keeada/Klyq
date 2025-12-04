@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your KLYQ Gift Ring - Check balance and manage your digital gift card">
+    <title>Your KLYQ Gift Ring</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body class="gift-ring-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">KLYQ</a>
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gift-ring.html" class="active">Gift Ring</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin.html" class="btn-admin">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gift Ring Content -->
+    <section class="gift-ring-section">
+        <div class="container">
+            <div class="ring-card">
+                <!-- Ring Header -->
+                <div class="ring-header">
+                    <div class="ring-icon-large">
+                        <i class="fas fa-ring"></i>
+                        <div class="nfc-pulse"></div>
+                    </div>
+                    <h1>Your KLYQ Gift Ring</h1>
+                    <p class="ring-subtitle">Tap completed successfully</p>
+                </div>
+
+                <!-- Balance Display -->
+                <div class="balance-section">
+                    <div class="balance-card">
+                        <div class="balance-label">Current Balance</div>
+                        <div class="balance-amount">500 <span class="currency">SEK</span></div>
+                        <div class="balance-info">
+                            <div class="info-item">
+                                <i class="fas fa-id-card"></i>
+                                <span>Gift Card ID: <strong>KLYQ-GC-2025-00142</strong></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Valid Until: <strong>December 31, 2025</strong></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Status: <strong class="status-active">Active</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-primary btn-large" onclick="addBalance()">
+                        <i class="fas fa-plus-circle"></i> Add Balance
+                    </button>
+                    <button class="btn-secondary btn-large" onclick="contactSupport()">
+                        <i class="fas fa-headset"></i> Contact Support
+                    </button>
+                </div>
+
+                <!-- Transaction List -->
+                <div class="transactions-section">
+                    <h2>Recent Transactions</h2>
+                    <div class="transactions-list">
+                        <div class="transaction-item">
+                            <div class="transaction-icon purchase">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Shopping Purchase</div>
+                                <div class="transaction-date">January 15, 2025 - 14:30</div>
+                                <div class="transaction-location">Nordstan Shopping Center</div>
+                            </div>
+                            <div class="transaction-amount negative">-150 SEK</div>
+                        </div>
+
+                        <div class="transaction-item">
+                            <div class="transaction-icon topup">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Balance Added</div>
+                                <div class="transaction-date">January 10, 2025 - 10:15</div>
+                                <div class="transaction-location">Online Top-up</div>
+                            </div>
+                            <div class="transaction-amount positive">+200 SEK</div>
+                        </div>
+
+                        <div class="transaction-item">
+                            <div class="transaction-icon purchase">
+                                <i class="fas fa-coffee"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Café Purchase</div>
+                                <div class="transaction-date">January 8, 2025 - 09:45</div>
+                                <div class="transaction-location">Coffee House</div>
+                            </div>
+                            <div class="transaction-amount negative">-85 SEK</div>
+                        </div>
+
+                        <div class="transaction-item">
+                            <div class="transaction-icon initial">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Initial Gift Card</div>
+                                <div class="transaction-date">January 1, 2025 - 12:00</div>
+                                <div class="transaction-location">KLYQ Activation</div>
+                            </div>
+                            <div class="transaction-amount positive">+500 SEK</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <h2>How Your KLYQ Ring Works</h2>
+                    <div class="faq-grid">
+                        <div class="faq-item">
+                            <div class="faq-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Tap to Pay</h3>
+                            <p>Simply tap your ring near any NFC-enabled payment terminal to use your balance instantly</p>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-icon">
+                                <i class="fas fa-sync"></i>
+                            </div>
+                            <h3>Auto-Update</h3>
+                            <p>Your balance updates automatically after each transaction. Check anytime by tapping your phone</p>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Secure & Safe</h3>
+                            <p>Your ring uses encrypted NFC technology. If lost, contact support to freeze your balance immediately</p>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>Always Available</h3>
+                            <p>Your ring works 24/7 with no battery required. Use it anywhere that accepts contactless payments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Notice -->
+                <div class="support-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Need help? Contact us at <a href="mailto:info@klyq.se">info@klyq.se</a> or call <a href="tel:+46707825082">+46 70 782 50 82</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="logo">KLYQ</h3>
+                    <p>Smart NFC Experiences for a Modern World</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="gift-ring.html">Gift Ring</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@klyq.se</li>
+                        <li><i class="fas fa-phone"></i> +46 70 782 50 82</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Sweden</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 KLYQ. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
